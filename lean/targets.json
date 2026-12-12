@@ -9,5 +9,34 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-163409-2A92-ErdosStrausThreeDistinctUnitFractions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n>2$, there exist integers $1\\le x<y<z$ such that\n$$\n\\frac{4}{n}=\\frac{1}{x}+\\frac{1}{y}+\\frac{1}{z}.\n$$",
+          "title": "The Erdős–Straus conjecture for three distinct unit fractions",
+          "value": "A proof gives a decomposition into three distinct unit fractions for every allowed denominator. A disproof identifies a denominator for which every such decomposition fails."
+        },
+        "zh": {
+          "statement": "对每个大于 $2$ 的整数 $n$，都存在整数 $1\\le x<y<z$，使得\n$$\n\\frac{4}{n}=\\frac{1}{x}+\\frac{1}{y}+\\frac{1}{z}.\n$$",
+          "title": "埃尔德什–施特劳斯猜想的三个互异单位分数形式",
+          "value": "证明须覆盖所有允许的分母。否证只需给出一个分母并证明它无法拆成三个互异的单位分数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ernst G. Straus"
+        ],
+        "locator": "Erdős, MTA Matematikai Lapok 1 (1950), printed p. 195, the paragraph attributing the three-term bound jointly to Straus, with the ordered-denominator convention on p. 193. Erdős Problems, Problem 242, main statement.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős and Ernst G. Straus proposed the conjecture. Richard Obláth and Ernst G. Straus contributed early partial results and numerical verification.",
+        "revision": "0c4131585cc86c96bb097ee06b3592bc679d4ba2",
+        "sha256": "2db0c6115e969bb3bb76dcbd988b5c973b9d75c75068239b56389222866fb98e"
+      },
+      "state": "preparing",
+      "target_digest": "5b5cc0651bac030313da280c0ef7a037b7ca7575ab500235016c3997532e7c33"
+    }
+  }
 }
