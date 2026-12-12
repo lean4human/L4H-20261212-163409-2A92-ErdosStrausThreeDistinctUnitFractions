@@ -32,8 +32,8 @@
         "locator": "Erdős, MTA Matematikai Lapok 1 (1950), printed p. 195, the paragraph attributing the three-term bound jointly to Straus, with the ordered-denominator convention on p. 193. Erdős Problems, Problem 242, main statement.",
         "path": "README.md",
         "prior_credit": "Paul Erdős and Ernst G. Straus proposed the conjecture. Richard Obláth and Ernst G. Straus contributed early partial results and numerical verification.",
-        "revision": "0c4131585cc86c96bb097ee06b3592bc679d4ba2",
-        "sha256": "2db0c6115e969bb3bb76dcbd988b5c973b9d75c75068239b56389222866fb98e"
+        "revision": "590154e9a90aaa2007a2a4076024898fbb951bc5",
+        "sha256": "e52be192ad7ec429485d34004b7f2bce829d6d68234cef32626521c3ee580b21"
       },
       "state": "preparing",
       "target_digest": "5b5cc0651bac030313da280c0ef7a037b7ca7575ab500235016c3997532e7c33"
