@@ -24,6 +24,30 @@
           "value": "证明须覆盖所有允许的分母。否证只需给出一个分母并证明它无法拆成三个互异的单位分数。"
         }
       },
+      "review": {
+        "boundary_cases": "n=0、1、2 均不进入假设。最小允许 n=3 时 (1,4,12) 给出 4/3，n=4 时 (2,3,6) 给出 1。分母 1 合法，零和并列分母被排除。",
+        "correspondence": {
+          "conclusion": "每个允许的 n 都有恰好三个互异正单位分数，其和为 4/n。冻结目标是该肯定命题，容许证明或否证。",
+          "correspondence": "Lean 用自然数不等式表达 n>2 和 1≤x<y<z。所有满足题面限制的整数均可对应为自然数。等式中的各分母转换为有理数后参加运算。",
+          "definitions": "单位分数是正整数的倒数。三项之互异用严格递增的分母等价表达。Lean 在 ℚ 中计算分式。",
+          "hypotheses": "普遍量化整数 n，并要求 n>2。冻结稿中 1≤x、x<y、y<z 是存在见证必须满足的共同条件。",
+          "reviewer": "site-review-GMy8jmPmlvJJ5mOP_-s5cJNS48GNnXrv6Ss4uxHN2Nc",
+          "scope": "第 242 题主陈述覆盖每个 n>2。固定上游另列 Schinzel 关于固定分子的推广。原始论文、1979 年重述和现行题面的对应包括分母 3、4 的边界核对。",
+          "source_statement": "Erdős Problems 第 242 题主陈述要求每个整数 n>2 都有 1≤x<y<z 的整数三元组，使 4/n=1/x+1/y+1/z。"
+        },
+        "dependencies": "冻结文件以 Mathlib 提供自然数、有理数、强制转换和基础算术。固定上游 Erdos242.erdos_242 供陈述对照。正式 Lean 准入待题仓 CI。",
+        "domains": "n、x、y、z 都取自然数，题面中的整数随各自正性条件等价对应。等式在有理数上求值。",
+        "evidence": {
+          "audit_sha256": "e4cd780cefd1b92935f1b71ca41e3017c6817ecaf03be6d9599b34dd57f3c747",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ded542e63c98deac413d3900ed8ae31cd3032da29606195d9ca73fa6be71b82b"
+        },
+        "nonvacuity": "n=3 满足 2<n，且可直接核算 n=3、4 的不同分母见证。题面要求覆盖其余所有允许分母。",
+        "preparer": "site-publication-590154e9a90aaa2007a2a4076024898fbb951bc5",
+        "reviewer": "site-review-GMy8jmPmlvJJ5mOP_-s5cJNS48GNnXrv6Ss4uxHN2Nc",
+        "source_sha256": "e52be192ad7ec429485d34004b7f2bce829d6d68234cef32626521c3ee580b21",
+        "target_digest": "5b5cc0651bac030313da280c0ef7a037b7ca7575ab500235016c3997532e7c33"
+      },
       "source": {
         "authors": [
           "Paul Erdős",
@@ -35,7 +59,7 @@
         "revision": "590154e9a90aaa2007a2a4076024898fbb951bc5",
         "sha256": "e52be192ad7ec429485d34004b7f2bce829d6d68234cef32626521c3ee580b21"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5b5cc0651bac030313da280c0ef7a037b7ca7575ab500235016c3997532e7c33"
     }
   }
