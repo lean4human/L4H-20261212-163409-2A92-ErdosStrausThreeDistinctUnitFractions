@@ -1,0 +1,88 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n>2$,",
+      "id": "denominator-domain",
+      "lean_fragment": "∀ n : ℕ, 2 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "都存在整数 $1\\le x<y<z$",
+      "id": "distinct-positive-witnesses",
+      "lean_fragment": "∃ x y z : ℕ, 1 ≤ x ∧ x < y ∧ y < z",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\frac{4}{n}=\\frac{1}{x}+\\frac{1}{y}+\\frac{1}{z}.",
+      "id": "unit-fraction-equation",
+      "lean_fragment": "(4 : ℚ) / (n : ℚ) =\n        (1 : ℚ) / (x : ℚ) + (1 : ℚ) / (y : ℚ) + (1 : ℚ) / (z : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-590154e9a90aaa2007a2a4076024898fbb951bc5",
+  "reading": {
+    "en": {
+      "contribution": "Prove that every allowed denominator has a decomposition into three distinct positive unit fractions, or give an allowed denominator and prove that every such decomposition fails.",
+      "credit": "Paul Erdős and Ernst G. Straus proposed the conjecture. Erdős’s 1950 paper records their joint conjecture and reports Straus’s verification for denominators greater than four and less than 5,000. Richard Obláth gave an early partial result.",
+      "motivation": "The conjecture asks whether four divided by any integer greater than two can be written as a sum of three distinct unit fractions.",
+      "statement": "For every integer $n>2$, there exist integers $1\\le x<y<z$ such that\n$$\n\\frac{4}{n}=\\frac{1}{x}+\\frac{1}{y}+\\frac{1}{z}.\n$$",
+      "title": "The Erdős–Straus conjecture for three distinct unit fractions"
+    },
+    "zh": {
+      "contribution": "可以证明每个允许的分母都有三个互异正单位分数的分解，也可以给出一个允许的分母并证明它没有这样的分解。",
+      "credit": "保罗·埃尔德什和恩斯特·施特劳斯共同提出猜想。埃尔德什在 1950 年论文中记载了共同猜想，以及施特劳斯对分母大于 4 且小于 5,000 的验证。里夏德·奥布拉特给出了早期部分结果。",
+      "motivation": "这个猜想问，四除以任意大于二的整数，能否写成三个互异单位分数之和。",
+      "statement": "对每个大于 $2$ 的整数 $n$，都存在整数 $1\\le x<y<z$，使得\n$$\n\\frac{4}{n}=\\frac{1}{x}+\\frac{1}{y}+\\frac{1}{z}.\n$$",
+      "title": "埃尔德什–施特劳斯猜想的三个互异单位分数形式"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-163409-2A92-ErdosStrausThreeDistinctUnitFractions",
+  "review_scope": {
+    "boundary_cases": "n=0、1、2 均不进入假设。最小允许 n=3 时 (1,4,12) 给出 4/3，n=4 时 (2,3,6) 给出 1。分母 1 合法，零和并列分母被排除。",
+    "correspondence": {
+      "conclusion": "每个允许的 n 都有恰好三个互异正单位分数，其和为 4/n。冻结目标是该肯定命题，容许证明或否证。",
+      "correspondence": "Lean 用自然数不等式表达 n>2 和 1≤x<y<z。所有满足题面限制的整数均可对应为自然数。等式中的各分母转换为有理数后参加运算。",
+      "definitions": "单位分数是正整数的倒数。三项之互异用严格递增的分母等价表达。Lean 在 ℚ 中计算分式。",
+      "hypotheses": "普遍量化整数 n，并要求 n>2。冻结稿中 1≤x、x<y、y<z 是存在见证必须满足的共同条件。",
+      "reviewer": "site-review-GMy8jmPmlvJJ5mOP_-s5cJNS48GNnXrv6Ss4uxHN2Nc",
+      "scope": "第 242 题主陈述覆盖每个 n>2。固定上游另列 Schinzel 关于固定分子的推广。原始论文、1979 年重述和现行题面的对应包括分母 3、4 的边界核对。",
+      "source_statement": "Erdős Problems 第 242 题主陈述要求每个整数 n>2 都有 1≤x<y<z 的整数三元组，使 4/n=1/x+1/y+1/z。"
+    },
+    "dependencies": "冻结文件以 Mathlib 提供自然数、有理数、强制转换和基础算术。固定上游 Erdos242.erdos_242 供陈述对照。正式 Lean 准入待题仓 CI。",
+    "domains": "n、x、y、z 都取自然数，题面中的整数随各自正性条件等价对应。等式在有理数上求值。",
+    "nonvacuity": "n=3 满足 2<n，且可直接核算 n=3、4 的不同分母见证。题面要求覆盖其余所有允许分母。",
+    "preparer": "site-publication-590154e9a90aaa2007a2a4076024898fbb951bc5",
+    "reviewer": "site-review-GMy8jmPmlvJJ5mOP_-s5cJNS48GNnXrv6Ss4uxHN2Nc",
+    "source_sha256": "e52be192ad7ec429485d34004b7f2bce829d6d68234cef32626521c3ee580b21",
+    "target_digest": "5b5cc0651bac030313da280c0ef7a037b7ca7575ab500235016c3997532e7c33"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ernst G. Straus"
+    ],
+    "locator": "Erdős, MTA Matematikai Lapok 1 (1950), printed p. 195, the paragraph attributing the three-term bound jointly to Straus, with the ordered-denominator convention on p. 193. Erdős Problems, Problem 242, main statement.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős and Ernst G. Straus proposed the conjecture. Richard Obláth and Ernst G. Straus contributed early partial results and numerical verification.",
+    "revision": "590154e9a90aaa2007a2a4076024898fbb951bc5",
+    "sha256": "e52be192ad7ec429485d34004b7f2bce829d6d68234cef32626521c3ee580b21"
+  },
+  "source_digest": "e52be192ad7ec429485d34004b7f2bce829d6d68234cef32626521c3ee580b21",
+  "sources": {
+    "README.md": {
+      "sha256": "e52be192ad7ec429485d34004b7f2bce829d6d68234cef32626521c3ee580b21"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 < n →\n    ∃ x y z : ℕ, 1 ≤ x ∧ x < y ∧ y < z ∧\n      (4 : ℚ) / (n : ℚ) =\n        (1 : ℚ) / (x : ℚ) + (1 : ℚ) / (y : ℚ) + (1 : ℚ) / (z : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "5b5cc0651bac030313da280c0ef7a037b7ca7575ab500235016c3997532e7c33"
+  },
+  "target_id": "proposition"
+}

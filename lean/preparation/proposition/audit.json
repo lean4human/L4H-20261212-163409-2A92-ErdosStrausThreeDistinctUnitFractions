@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "原题允许从 3 起算。0、1、2 无需提供见证。",
+      "clause": "denominator-domain",
+      "conclusion": "每个满足不等式的 n 都须满足目标存在式。",
+      "definitions": "题面的整数 n 在 n>2 时唯一对应一个自然数。",
+      "dependencies": "自然数及其严格次序即可表达此条件。",
+      "hypotheses": "英文 n>2 与中文「大于 2 的整数」都对应 2<n。无素数、互质性或有限上界条件。",
+      "nonvacuity": "3 满足 2<n，并有分解 4/3=1+1/4+1/12。",
+      "quantifiers": "原题及双语题面均对每个允许的整数 n 量化。Lean 将全称量词放在存在见证之前。",
+      "scope_and_credit": "范围取自 Erdős Problems 第 242 题主陈述。1950 年原论文的真分数范围从 5 起算，较小的两个 n 有显式分解。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "最小分母 1 合法。零和任意两个相同的分母都不满足条件。",
+      "clause": "distinct-positive-witnesses",
+      "conclusion": "交给等式的三个分母是严格递增的正整数。",
+      "definitions": "三个正整数分母可严格排序，因而这种写法恰好表达互异性。严格次序也将 x 的正性传给 y 和 z。",
+      "dependencies": "自然数次序的传递性和正整数分母的排序。",
+      "hypotheses": "1≤x、x<y 和 y<z 同时成立。",
+      "nonvacuity": "n=3 的分母 (1,4,12) 和 n=4 的分母 (2,3,6) 均满足顺序和正性。",
+      "quantifiers": "每个 n 可分别选择 x、y、z。三个见证绑定在同一个存在式中。",
+      "scope_and_credit": "1950 年论文第 193 页公式（3）给出严格递增的正整数分母约定，现行主陈述固定为三项。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=3 和 n=4 的分解分别为 1+1/4+1/12 和 1/2+1/3+1/6。",
+      "clause": "unit-fraction-equation",
+      "conclusion": "分子 4、三个分子 1、严格的等号和三项求和均与原文和双语题面一致。",
+      "definitions": "4、1 及全部分母在 ℚ 中运算，除法表示通常的有理数分式。",
+      "dependencies": "Lean 冻结文件使用 Mathlib 的有理数运算及自然数到有理数的强制转换。",
+      "hypotheses": "n>2 与 1≤x<y<z 保证等式中四个分母均非零。",
+      "nonvacuity": "这两组三元组的和分别为 4/3 和 1，提供了分式语义的核对。",
+      "quantifiers": "等式使用同一全称 n 与同一存在式绑定的三个见证。",
+      "scope_and_credit": "上游 Erdos242.erdos_242 是该等式的固定形式化陈述。题页所列部分结果、有限验证与固定上游的 sorry 声明均无完整解答回执。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ded542e63c98deac413d3900ed8ae31cd3032da29606195d9ca73fa6be71b82b",
+  "repository": "lean4human/L4H-20261212-163409-2A92-ErdosStrausThreeDistinctUnitFractions",
+  "reviewer_operation": "site-review-GMy8jmPmlvJJ5mOP_-s5cJNS48GNnXrv6Ss4uxHN2Nc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Erdős Problems 第 242 题主陈述给出对所有整数 n>2 的三个互异正单位分数等式。修订稿的中英文和冻结 Lean 保留全部量词、整数范围、正性、严格次序与等式。Erdős 1950 年第 193 页公式（3）定义严格递增的正整数分母。第 195 页开头写的是 b>4 时 N(4,b)≤3，并称为他与 Straus 的共同猜想。对 n>4，最大分母 d≥2，可用 1/d=1/(d+1)+1/[d(d+1)] 将它拆成两个分母各异且均大于 d 的正单位分数。重复到恰好三项即可。反向由三项分解立即得到 N(4,n)≤3。补齐 n=3 的 (1,4,12) 与 n=4 的 (2,3,6)，得到现行第 242 题的完整范围。1979 年第 70 页第 9 项写 n>3、1<x₁<x₂<x₃，且称为两人的旧猜想。当 n≥4 时 x₁=1 会使右边大于 1，而左边至多为 1，故其附加下界自动成立。补上 n=3 的显式分解后同样覆盖现行陈述。证明冻结命题即可肯定原问，证明其否定即可否定原问。",
+  "source_digest": "e52be192ad7ec429485d34004b7f2bce829d6d68234cef32626521c3ee580b21",
+  "target_id": "proposition"
+}
